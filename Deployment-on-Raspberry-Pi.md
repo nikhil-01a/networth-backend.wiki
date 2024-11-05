@@ -2,7 +2,7 @@
 
 ## 1. Setup Raspberry Pi
 
-### * Enable SSH Server on Raspberry Pi
+### Enable SSH Server on Raspberry Pi
 
 Login to Raspberry Pi using the monitor and in Raspberry Pi's terminal enable SSH Server
 
