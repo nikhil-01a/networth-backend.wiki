@@ -22,15 +22,15 @@ On a fresh installation, SSH is disabled by default on Raspberry Pi OS. If you�
 
 ## 2. SSH to Raspberry Pi from your Computer
 
-Open terminal and run the command:
+1. Open terminal and run the command:
 
 ```
 ssh nikhil-pi@raspberrypi.local
 ```
 
-When connecting to it for the first time, the SSH will alert you that it doesn’t recognize the Raspberry Pi’s SSH key. Type 'yes' and press Enter to accept the key and add the Raspberry Pi to your known hosts.
+2. When connecting to it for the first time, the SSH will alert you that it doesn’t recognize the Raspberry Pi’s SSH key. Type `yes` and press Enter to accept the key and add the Raspberry Pi to your known hosts.
 
-Enter the password: `your password`
+3. Enter the password: `your password`
 
 You should now be connected to the R-Pi from your terminal
 
