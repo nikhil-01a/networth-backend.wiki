@@ -1,8 +1,8 @@
 # Deployment Steps for Raspberry Pi
 
-## 1. Setup Raspberry Pi
+## 1. Setup on Raspberry Pi
 
-### Enable SSH Server on Raspberry Pi
+### A. Enable SSH Server on Raspberry Pi
 
 Login to Raspberry Pi using the monitor and in Raspberry Pi's terminal enable SSH Server
 
