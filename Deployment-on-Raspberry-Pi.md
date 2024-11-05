@@ -20,7 +20,7 @@ On a fresh installation, SSH is disabled by default on Raspberry Pi OS. If youâ€
 2. Navigate to the boot partition and create an empty file named ssh (no file extension).
 3. Reinsert the SD card into the Raspberry Pi and boot it up.
 
-## 2. SSH to Raspberry Pi from your Computer
+## 2. SSH to Raspberry Pi from your Computer (Keep both on same network unless using an alternative like VPN, Router Port forwarding etc)
 
 1. Open terminal and run the command:
 
