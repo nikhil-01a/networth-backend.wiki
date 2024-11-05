@@ -2,7 +2,7 @@
 
 ## 1. Setup on Raspberry Pi
 
-### 1. Enable SSH Server on Raspberry Pi
+### Enable SSH Server on Raspberry Pi
 
 Login to Raspberry Pi using the monitor and in Raspberry Pi's terminal enable SSH Server
 
@@ -20,6 +20,19 @@ On a fresh installation, SSH is disabled by default on Raspberry Pi OS. If you�
 2. Navigate to the boot partition and create an empty file named ssh (no file extension).
 3. Reinsert the SD card into the Raspberry Pi and boot it up.
 
+## 2. SSH to Raspberry Pi from your Computer
+
+Open terminal and run the command:
+
+```
+ssh nikhil-pi@raspberrypi.local
+```
+
+When connecting to it for the first time, the SSH will alert you that it doesn’t recognize the Raspberry Pi’s SSH key. Type 'yes' and press Enter to accept the key and add the Raspberry Pi to your known hosts.
+
+Enter the password: `your password`
+
+You should now be connected to the R-Pi from your terminal
 
 
 
