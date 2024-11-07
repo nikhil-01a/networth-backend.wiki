@@ -36,7 +36,7 @@ ssh nikhil-pi@raspberrypi.local
 
 You should now be connected to the R-Pi from your terminal
 
-## 2. Install Docker on Raspberry Pi
+## 3. Install Docker on Raspberry Pi
 
 1. Update the Raspberry Pi OS:
 ```
@@ -97,7 +97,7 @@ This command downloads a test image and runs it in a container. When the contain
 sudo docker run hello-world
 ```
 
-## 2. Update Docker on Raspberry Pi
+## 4. Update Docker on Raspberry Pi
 
 ```
 sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
