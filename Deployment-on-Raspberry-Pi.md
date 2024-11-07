@@ -110,6 +110,11 @@ To use Docker as a non-root user, add your user to the docker group:
 ```
 sudo usermod -aG docker $USER
 ```
+## 6. Install PostGreSQL Database:
+
+
+
+
 
 
 
