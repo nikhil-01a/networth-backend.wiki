@@ -198,12 +198,25 @@ drwx------ 19 postgres postgres 4096 Nov 10 11:30 /var/lib/postgresql/data
 ---
 
 #### **Tips**:
-
+> Volumes:
 1. To check Volume commands: `docker volume`. Won't display Host directory volumes
 
 2. To check all Volumes: `docker volume ls`
 
 3. To remove a Volume: `docker volume rm VOLUME_NAME`
+> Containers:
+
+1. Check all Containers: `docker ps -a`
+
+2. Check running Containers: `docker ps`
+
+3. Stop a container: `docker stop CONTAINER_ID_OR_NAME`
+
+4. Remove container: `docker rm CONTAINER_ID_OR_NAME`
+
+5. Get container logs: `docker logs CONTAINER_ID_OR_NAME`
+
+6. Restart a Container: `docker restart CONTAINER_ID_OR_NAME`
 
 ---
 
@@ -230,17 +243,7 @@ docker run -d --name networth_sqlserver -e 'ACCEPT_EULA=Y' -e 'SA_PASSWORD=DB_Pa
 
 #### **Tips**:
 
-1. Check all Containers: `docker ps -a`
 
-2. Check running Containers: `docker ps`
-
-3. Stop a container: `docker stop CONTAINER_ID_OR_NAME`
-
-4. Remove container: `docker rm CONTAINER_ID_OR_NAME`
-
-5. Get container logs: `docker logs CONTAINER_ID_OR_NAME`
-
-6. Restart a Container: `docker restart CONTAINER_ID_OR_NAME`
 
 ---
 
