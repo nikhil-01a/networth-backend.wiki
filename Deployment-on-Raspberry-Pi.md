@@ -222,9 +222,23 @@ drwx------ 19 postgres postgres 4096 Nov 10 11:30 /var/lib/postgresql/data
 
 ### 3. Connect to PostgreSQL:
 
-You can connect to the PostgreSQL instance using psql or any database client:
+* Install psql on Your System
+
+```
+sudo apt update
+```
+```
+sudo apt install postgresql-client
+```
+* Verify Installation
+
+```
+psql --version
+```
+* You can connect to the PostgreSQL instance using psql or any database client:
 ```
 psql -h localhost -U myuser -d mydatabase
 ```
+## 5. Connect to R-Pi Postgresql from Macbook:
 
 
