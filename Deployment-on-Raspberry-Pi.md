@@ -110,7 +110,186 @@ To use Docker as a non-root user, add your user to the docker group:
 ```
 sudo usermod -aG docker $USER
 ```
-## 6. Install PostGreSQL Database:
+## 6. Install PostGreSQL Database using Docker:
+
+---
+
+### 1. Image: Pull PostGreSQL Image
+
+In Terminal, run the following command:
+
+This will automatically pull the appropriate version for your architecture (ARM for Raspberry Pi).
+```
+docker pull postgres
+```
+---
+
+#### **Tips**:
+
+1. To check the Images available: `docker images`
+
+2. To remove an Image: `docker rmi imageid`
+
+---
+
+### 2. Container and Volume: Run PostgreSQL Container with Volume:
+
+The docker run command with the -v option automatically creates the volume if it does not already exist. Specifically, if you provide a path to a directory that doesn’t exist, Docker will create the directory on your host system, and it will be mounted as a volume.
+
+Run the following command.
+
+```
+docker run --name postgres-pi-container -e POSTGRES_USER=mycustomusername -e POSTGRES_PASSWORD=mycustompassword -e POSTGRES_DB=networth -p 5432:5432 -v /var/lib/postgresql/data:/var/lib/postgresql/data -d postgres
+```
+
+Here, 'data' is the name of the volume, you can name the volume however you want.
+
+Note: 
+1. Named Volumes: If you use a named volume instead of a host directory path, Docker will automatically create a volume in its internal storage.
+2. Host Directory Volumes: If you use a host directory (like /var/lib/postgresql/data), Docker will create that directory on your Raspberry Pi if it doesn’t exist. This approach allows you to easily access the data from the host system, which is useful for backups or manual inspections. In this case, `docker volume ps` won't show your volume.
+
+**Host Directory Volumes**:
+
+* Explanation: The -v /var/lib/postgresql/data:/var/lib/postgresql/data part of the docker run command is specifying a volume mount between the host system (your Raspberry Pi) and the Docker container.
+
+* Adjust Directory Ownership on Host: Since the data is being stored in the host directory /var/lib/postgresql/data, you need to adjust the permissions of this directory on your Raspberry Pi to ensure that Docker has the necessary access.
+* Check ownership of the directory/volume:
+```
+ls -ld /var/lib/postgresql/data
+```
+* If it shows anything other than the below then you need to change the ownership to use postgres UID or GID:
+
+`drwx------ 19 postgres postgres 4096 Nov 10 11:30 /var/lib/postgresql/data` or
+
+`drwx------ 19 999 999 4096 Nov 10 11:30 /var/lib/postgresql/data` (If 999 belongs to postgres user and group both)
+
+* Check if 999 belongs to postgres user:
+```
+getent passwd 999
+```
+* Check if 999 belongs to postgres group:
+```
+getent group 999
+```
+* If the number shown in `ls -ld /var/lib/postgresql/data` doesn't belong to postgres user or group then create a new user and group ID for postgres and use that. 
+
+1. Create the postgres Group with a Different GID:
+```
+sudo groupadd --gid 1001 postgres
+```
+2. Update the postgres User to it:
+```
+sudo usermod -g postgres postgres
+```
+3. Reapply Ownership:
+```
+sudo chown -R postgres:postgres /var/lib/postgresql/data
+```
+4. Check again:
+```
+ls -ld /var/lib/postgresql/data
+```
+5. You should now see the correct user and group:
+```
+drwx------ 19 postgres postgres 4096 Nov 10 11:30 /var/lib/postgresql/data
+```
+
+
+---
+
+#### **Tips**:
+
+1. To check Volume commands: `docker volume`. Won't display Host directory volumes
+
+2. To check all Volumes: `docker volume ls`
+
+3. To remove a Volume: `docker volume rm VOLUME_NAME`
+
+---
+
+### 3. Container: Run SQL Server Container from the Image downloaded and attach the Volume to it
+
+Run the following command:
+
+```
+docker run -d --name networth_sqlserver -e 'ACCEPT_EULA=Y' -e 'SA_PASSWORD=DB_Password' -v sqlserver:/var/opt/mssql -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest 
+```
+**Important:** When attaching volume, the first time you create the sqlserver container, its password gets stored in the volume. After that even if you delete your sqlserver container and run it again the password will still be same as the first container's password. Just delete the volume if the setup is in the initial stage to set a new password. Otherwise explore other options to change db connection password.
+
+**Here:**
+
+* `-d` — launches your Docker container name in the daemon mode, enabling it to run in the background, without the need to keep your Terminal window open. 
+* `--name` — specifies the name for your Docker container. In our example, the name is SQL_Server_Docker. 
+* `-e 'ACCEPT_EULA=Y'` — confirms that you accept the Docker EULA (End User License Agreement). 
+* `-e 'SA_PASSWORD=DB_Password'` — sets your database password. In our example, the password is DB_Password. 
+* `-v sqlserver:/var/opt/mssql` - Attaches the volume to container. In our case, the volume chosen is 'sqlserver' and the address at which we are storing the volume data is '/var/opt/mssql' in docker VM.
+* `-p 1433:1433` — maps your Docker container to the local port 1433. 
+* After `-p 1433:1433` — selects an image file for Docker to use.
+
+---
+
+#### **Tips**:
+
+1. Check all Containers: `docker ps -a`
+
+2. Check running Containers: `docker ps`
+
+3. Stop a container: `docker stop CONTAINER_ID_OR_NAME`
+
+4. Remove container: `docker rm CONTAINER_ID_OR_NAME`
+
+5. Get container logs: `docker logs CONTAINER_ID_OR_NAME`
+
+6. Restart a Container: `docker restart CONTAINER_ID_OR_NAME`
+
+---
+
+### 4. Change SQLSERVER DB Container Password (Persisted by Volume): 
+
+---
+
+1. Connect to the SQL Server Container
+
+```
+docker exec -it networth_sqlserver /opt/mssql-tools/bin/sqlcmd -S localhost -U SA -P "current_password"
+```
+
+**Here:**
+
+1. `docker exec` - Runs a command in a running Docker container.
+
+2. `-it`
+   - `-i`: Interactive mode; keeps STDIN open.
+   - `-t`: Allocates a pseudo-TTY for better terminal interaction.
+
+3. `networth_sqlserver` - Name of the running SQL Server container to execute the command in.
+
+4. `/opt/mssql-tools/bin/sqlcmd` - Path to the 'sqlcmd' utility inside the container, used for executing SQL commands.
+
+5. `-S localhost` - Specifies the server to connect to; 'localhost' refers to the SQL Server instance in the same container.
+
+6. `-U SA` - Specifies the username for authentication; 'SA' is the default system administrator account in SQL Server.
+
+7. `-P "current_password"` - Specifies the password for the 'SA' account; must be provided for authentication.
+
+---
+
+2. Change the SA Password Using SQL Command:
+
+```
+ALTER LOGIN SA WITH PASSWORD = 'new_password';
+GO
+```
+
+---
+
+3. Restart the Container:
+
+```
+docker restart networth_sqlserver
+```
+
+
 
 
 
