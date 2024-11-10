@@ -97,20 +97,20 @@ This command downloads a test image and runs it in a container. When the contain
 sudo docker run hello-world
 ```
 
-## 4. Update Docker on Raspberry Pi
+4. Update Docker on Raspberry Pi
 
 ```
 sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 ```
 
-## 5. Add Users in Docker Group (if needed):
+5. Add Users in Docker Group (if needed):
 
 To use Docker as a non-root user, add your user to the docker group:
 
 ```
 sudo usermod -aG docker $USER
 ```
-## 6. Install PostGreSQL Database using Docker:
+## 4. Install PostGreSQL Database using Docker:
 
 ---
 
