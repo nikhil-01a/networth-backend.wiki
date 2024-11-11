@@ -222,7 +222,7 @@ drwx------ 19 postgres postgres 4096 Nov 10 11:30 /var/lib/postgresql/data
 
 ### 3. Connect to PostgreSQL:
 
-* Install psql on Your System
+* Install psql on Your R-Pi
 
 ```
 sudo apt update
@@ -240,5 +240,87 @@ psql --version
 psql -h localhost -U myuser -d mydatabase
 ```
 ## 5. Connect to R-Pi Postgresql from Macbook:
+
+There are different ways, for example: 1. SSH Tunneling (Connect within Wifi Network) 2. Port-forwarding to your public ip and registering your public with a Dynamic DNS Service eg. duck dns (Connect on the Internet). For our use-case, we can just connect within our wifi network. 
+
+### 1. Set Up SSH Tunneling on Mac OS
+
+To keep the SSH tunnel running without needing to leave the terminal open, you can use autossh:
+
+#### 1. Make sure you have Homebrew on your Mac OS to install autossh, if not then install it using:
+
+Download and install:
+```
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+Add Homebrew to your system’s PATH:
+
+For Bash:
+```
+nano ~/.bash_profile
+```
+Append the following line to the file:
+```
+export PATH="/opt/homebrew/bin:$PATH"
+```
+
+Save Changes: 
+
+* Press CTRL + O (this writes your changes to the file).
+* Press Enter to confirm the file name.
+* Press CTRL + X to exit the editor.
+
+Verify Installation:
+```
+brew --version
+```
+
+#### 2. Install PostgreSQL on your Mac:
+
+Use the command:
+```
+brew install postgresql
+```
+Verify the Installation:
+```
+psql --version
+```
+
+#### 2. Method 1: Use autossh for persistent SSH Tunneling 
+
+1. Install autossh on Mac OS:
+```
+brew install autossh
+```
+2. Set Up the Tunnel with autossh:
+```
+autossh -f -N -L 5432:localhost:5432 nikhil-pi@raspberrypi.local
+```
+Explanation:
+* -f: Run in the background.
+* -N: Do not execute any remote commands, only set up the tunnel.
+* -L 5432:localhost:5432: Forward port 5432.
+* nikhil-pi@raspberrypi.local: SSH to your Raspberry Pi.
+
+3. Verify the Tunnel:
+Use pgAdmin or any PostgreSQL client on your MacBook to connect to localhost:5432.
+
+#### 2. Method 2: Use regular ssh for SSH Tunneling (Need to keep the SSH terminal open)
+
+Start an SSH Tunneling Connection and leave the terminal open:
+
+```
+ssh -L 5432:localhost:5432 nikhil-pi@raspberrypi.local
+```
+
+Either use pgadmin or connect to postgresql from another terminal window on mac:
+```
+psql -h localhost -U myuser -d mydb
+```
+
+
+
+
+
 
 
