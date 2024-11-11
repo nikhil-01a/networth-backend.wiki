@@ -286,24 +286,82 @@ Verify the Installation:
 psql --version
 ```
 
-#### 2. Method 1: Use autossh for persistent SSH Tunneling 
+#### 2. Method 1: Use screen for persistent SSH Tunneling 
 
-1. Install autossh on Mac OS:
-```
-brew install autossh
-```
-2. Set Up the Tunnel with autossh:
-```
-autossh -f -N -L 5432:localhost:5432 nikhil-pi@raspberrypi.local
-```
-Explanation:
-* -f: Run in the background.
-* -N: Do not execute any remote commands, only set up the tunnel.
-* -L 5432:localhost:5432: Forward port 5432.
-* nikhil-pi@raspberrypi.local: SSH to your Raspberry Pi.
+Pre-installed: screen is generally included with macOS by default. You can verify if it’s already installed by simply running the following command in the Terminal:
 
-3. Verify the Tunnel:
-Use pgAdmin or any PostgreSQL client on your MacBook to connect to localhost:5432.
+```
+screen --version
+```
+Not Installed: If for some reason it’s not available, you can easily install it using Homebrew:
+
+```
+brew install screen
+```
+
+Once installed:
+
+1. Start a screen session:
+
+```
+screen -S ssh-tunnel
+```
+
+-S : flag for session name
+
+ssh-tunnel : This is the custom session name given
+
+2. Inside the session, run your SSH tunnel:
+
+```
+ssh -N -L 5432:localhost:5432 nikhil-pi@raspberrypi.local
+```
+
+* Press **Enter**
+
+* Enter password to ssh to R-Pi
+
+3. Detach from the session:
+
+* Press Ctrl + A, then D.
+
+4. You can now close your terminal, and the SSH tunnel will continue to run in the background.
+
+5. To reattach to the session later:
+
+```
+screen -r ssh-tunnel
+```
+
+6. To list all screen sessions:
+
+```
+screen -ls
+```
+
+7. Kill the Entire Session (Force Close)
+
+* Ctrl + A, then \ (backslash).
+
+8. Kill the Session directly from the terminal:
+
+```
+screen -S ssh-tunnel -X quit
+```
+
+9. Verify the SSH Tunnel running persistently:
+
+```
+sudo lsof -i :5432
+```
+
+10. Connect to Postgresql:
+```
+psql -h localhost -U nikhilpi -d networth
+```
+Or
+
+* Use pgadmin
 
 #### 2. Method 2: Use regular ssh for SSH Tunneling (Need to keep the SSH terminal open)
 
